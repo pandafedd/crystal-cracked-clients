@@ -1,14 +1,15 @@
 :root {
-  --bg: #07060a;
-  --bg-elev: #0f0d14;
-  --card: #141019;
-  --card-hover: #1b1522;
-  --pink: #ff2d9e;
-  --pink-soft: #ff7fc8;
-  --pink-dim: rgba(255, 45, 158, 0.15);
-  --text: #f3f1f6;
-  --text-dim: #a6a0b0;
-  --border: #241f2c;
+  --bg: #08070b;
+  --bg-elev: #110f16;
+  --card: #151219;
+  --card-hover: #1c1821;
+  --pink: #e685af;
+  --pink-soft: #f3b8d2;
+  --pink-dim: rgba(230, 133, 175, 0.16);
+  --pink-line: rgba(230, 133, 175, 0.35);
+  --text: #efedf2;
+  --text-dim: #938d9c;
+  --border: #221e28;
   --radius: 16px;
   color-scheme: dark;
 }
@@ -80,7 +81,7 @@ button { font-family: inherit; cursor: pointer; }
   transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s;
   box-shadow: 0 0 0 rgba(255,45,158,0);
 }
-.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,45,158,0.35); }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(230,133,175,0.3); }
 .btn.outline { background: transparent; color: var(--pink-soft); }
 .btn.ghost { background: transparent; border-color: var(--border); color: var(--text-dim); }
 .btn.small { padding: 7px 14px; font-size: 13px; }
@@ -145,7 +146,7 @@ button { font-family: inherit; cursor: pointer; }
 .card:hover {
   transform: translateY(-6px);
   border-color: var(--pink);
-  box-shadow: 0 16px 40px rgba(255,45,158,0.18);
+  box-shadow: 0 16px 40px rgba(230,133,175,0.16);
 }
 .card-img-wrap { position: relative; aspect-ratio: 16/10; overflow: hidden; background: #0c0a10; }
 .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
@@ -162,6 +163,38 @@ button { font-family: inherit; cursor: pointer; }
 .card-meta .downloads { display: flex; align-items: center; gap: 5px; color: var(--pink-soft); font-weight: 700; }
 
 .empty-state { text-align: center; color: var(--text-dim); padding: 80px 20px; }
+
+/* ---------- stats strip ---------- */
+.stats-strip {
+  display: flex; justify-content: center; gap: 50px; flex-wrap: wrap;
+  padding: 10px 24px 50px;
+}
+.stat-item { text-align: center; }
+.stat-num { font-size: 28px; font-weight: 900; color: var(--pink-soft); }
+.stat-label { font-size: 12.5px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+
+/* ---------- how it works ---------- */
+.how-section { padding: 10px 24px 70px; max-width: 1000px; margin: 0 auto; }
+.how-heading { text-align: center; margin-bottom: 40px; }
+.how-heading h2 { font-size: 28px; font-weight: 900; margin: 0 0 8px; }
+.how-heading p { color: var(--text-dim); font-size: 14.5px; }
+.how-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 20px; }
+.how-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 24px 20px; transition: border-color 0.25s, transform 0.25s;
+}
+.how-card:hover { border-color: var(--pink-line); transform: translateY(-4px); }
+.how-card .num {
+  width: 34px; height: 34px; border-radius: 10px; background: var(--pink-dim); color: var(--pink-soft);
+  display: flex; align-items: center; justify-content: center; font-weight: 800; margin-bottom: 14px; font-size: 14px;
+}
+.how-card h4 { margin: 0 0 6px; font-size: 15.5px; }
+.how-card p { margin: 0; color: var(--text-dim); font-size: 13.5px; line-height: 1.6; }
+
+.section-divider {
+  height: 1px; max-width: 1000px; margin: 0 auto;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+}
 
 /* ---------- client detail page ---------- */
 .detail-wrap { padding: 50px 24px 100px; max-width: 900px; margin: 0 auto; }
